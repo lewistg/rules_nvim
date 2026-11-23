@@ -52,6 +52,8 @@ for path in "${LUA_PATH_ROOTS[@]}"; do
     fi
 done
 
+export RULES_NVIM_NVIM_BIN="$NVIM_BIN"
+
 "$NVIM_BIN" --clean \
     -l \
     "$ENTRY_POINT" \
