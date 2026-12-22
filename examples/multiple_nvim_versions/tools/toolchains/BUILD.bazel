@@ -1,0 +1,45 @@
+load("@rules_nvim//nvim:defs.bzl", "nvim_toolchain")
+
+nvim_toolchain(
+    name = "nvim_0_12_6",
+    nvim_bin = "@nvim_0_12_6//:bin/nvim",
+)
+
+toolchain(
+    name = "nvim_0_12_6_linux",
+    exec_compatible_with = [
+        "@platforms//os:linux",
+        "@platforms//cpu:x86_64",
+    ],
+    target_compatible_with = [
+        "@platforms//os:linux",
+        "@platforms//cpu:x86_64",
+    ],
+    target_settings = [
+        "//tools/nvim_version_settings:nvim_version_nvim_0_12_6",
+    ],
+    toolchain = ":nvim_0_12_6",
+    toolchain_type = "@rules_nvim//nvim:toolchain_type",
+)
+
+nvim_toolchain(
+    name = "nvim_0_11_7",
+    nvim_bin = "@nvim_0_11_7//:bin/nvim",
+)
+
+toolchain(
+    name = "nvim_0_11_7_linux",
+    exec_compatible_with = [
+        "@platforms//os:linux",
+        "@platforms//cpu:x86_64",
+    ],
+    target_compatible_with = [
+        "@platforms//os:linux",
+        "@platforms//cpu:x86_64",
+    ],
+    target_settings = [
+        "//tools/nvim_version_settings:nvim_version_nvim_0_11_7",
+    ],
+    toolchain = ":nvim_0_11_7",
+    toolchain_type = "@rules_nvim//nvim:toolchain_type",
+)

@@ -1,0 +1,39 @@
+http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+
+bazel_dep(name = "rules_shell", version = "0.8.0")
+bazel_dep(name = "bazel_skylib", version = "1.9.2")
+bazel_dep(name = "platforms", version = "1.1.0")
+bazel_dep(name = "rules_nvim")
+local_path_override(
+    module_name = "rules_nvim",
+    path = "../..",
+)
+
+http_archive(
+    name = "nvim_0_12_6",
+    build_file_content = """
+exports_files(["bin/nvim"], visibility =["//visibility:public"])
+""",
+    sha256 = "474430d53e6264f6d6dd18db42d6dc9df3a1b56ca9e88a325bbf860e1a811d87",
+    strip_prefix = "nvim-linux-x86_64",
+    urls = [
+        "https://github.com/neovim/neovim/releases/download/v0.12.6/nvim-linux-x86_64.tar.gz",
+    ],
+)
+
+http_archive(
+    name = "nvim_0_11_7",
+    build_file_content = """
+exports_files(["bin/nvim"], visibility =["//visibility:public"])
+""",
+    sha256 = "38a7c6317f94503841096c00e8fde05ef04b9472fc9d7d62b6e033cecd6f7991",
+    strip_prefix = "nvim-linux-x86_64",
+    urls = [
+        "https://github.com/neovim/neovim/releases/download/v0.11.7/nvim-linux-x86_64.tar.gz",
+    ],
+)
+
+register_toolchains(
+    "//tools/toolchains:nvim_0_12_6_linux",
+    "//tools/toolchains:nvim_0_11_7_linux",
+)

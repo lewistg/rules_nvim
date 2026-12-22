@@ -1,0 +1,20 @@
+load("@bazel_skylib//rules:common_settings.bzl", "string_flag")
+
+string_flag(
+    name = "nvim_version",
+    build_setting_default = "nvim_0_12_6",
+)
+
+config_setting(
+    name = "nvim_version_nvim_0_12_6",
+    flag_values = {
+        ":nvim_version": "nvim_0_12_6"
+    }
+)
+
+config_setting(
+    name = "nvim_version_nvim_0_11_7",
+    flag_values = {
+        ":nvim_version": "nvim_0_11_7"
+    }
+)

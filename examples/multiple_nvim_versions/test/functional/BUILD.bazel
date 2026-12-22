@@ -1,0 +1,30 @@
+load("@rules_nvim//nvim:defs.bzl", "nvim_environment", "nvim_lua_test")
+
+nvim_environment(
+    name = "nvim_env",
+    plugins = [
+        "//:multiple_nvim_versions.nvim",
+    ],
+)
+
+nvim_lua_test(
+    name = "functional",
+    srcs = [
+        "spec.lua",
+    ],
+    data = [
+        ":nvim_env",
+    ],
+    env = select({
+        "//tools/nvim_version_settings:nvim_version_nvim_0_12_6": {
+            "NVIM_VERSION": "0.12.6",
+        },
+        "//tools/nvim_version_settings:nvim_version_nvim_0_11_7": {
+            "NVIM_VERSION": "0.11.7",
+        },
+    }),
+    deps = [
+        "@rules_nvim//nvim/lua/rules_nvim/nvim_environment",
+        "@rules_nvim//nvim/lua/rules_nvim/rlocation",
+    ],
+)
