@@ -1,3 +1,4 @@
+load("@bazel_skylib//lib:shell.bzl", "shell")
 load(":nvim_lua_info.bzl", "NvimLuaInfo")
 load(":rlocation_util.bzl", "get_rlocation_path")
 
@@ -42,7 +43,7 @@ def _nvim_lua_executable_impl(ctx):
 
     nvim_info = ctx.toolchains["//nvim:toolchain_type"].nvim_info
 
-    env_vars = ["export " + key + "='" + value + "'" for key, value in ctx.attr.env.items()]
+    env_vars = ["export " + key + "=" + shell.quote(value) for key, value in ctx.attr.env.items()]
 
     runner = ctx.actions.declare_file(ctx.label.name + "_runner.sh")
     ctx.actions.expand_template(
