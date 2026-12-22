@@ -18,6 +18,7 @@ BASE_EXECUTABLE_RULE_ATTRS = {
     "data": attr.label_list(
         allow_files = True,
     ),
+    "env": attr.string_dict(),
     "_nvim_bin_runner_template": attr.label(
         allow_single_file = True,
         default = ":nvim_lua.sh.tpl",
@@ -41,6 +42,8 @@ def _nvim_lua_executable_impl(ctx):
 
     nvim_info = ctx.toolchains["//nvim:toolchain_type"].nvim_info
 
+    env_vars = ["export " + key + "='" + value + "'" for key, value in ctx.attr.env.items()]
+
     runner = ctx.actions.declare_file(ctx.label.name + "_runner.sh")
     ctx.actions.expand_template(
         template = ctx.file._nvim_bin_runner_template,
@@ -50,6 +53,7 @@ def _nvim_lua_executable_impl(ctx):
             "{{ENTRY_POINT}}": get_rlocation_path(ctx.file.entry_point),
             "{{ENTRY_POINT_ARGS}}": entry_point_args,
             "{{LUA_PATH_ROOTS}}": "\n".join(lua_paths),
+            "{{ENV_VARS}}": "\n".join(env_vars),
         },
     )
 

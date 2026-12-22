@@ -32,3 +32,20 @@ sh_test(
         ":basic_nvim_lua_binary_with_data",
     ],
 )
+
+nvim_lua_binary(
+    name = "basic_nvim_lua_binary_with_env_var",
+    entry_point = "read_env_vars.lua",
+    env = {
+        "FOO": "314159",
+        "BAR": "11235813",
+    },
+)
+
+sh_test(
+    name = "basic_nvim_lua_binary_with_env_var_test",
+    srcs = ["read_env_vars_test.sh"],
+    data = [
+        ":basic_nvim_lua_binary_with_env_var",
+    ],
+)
