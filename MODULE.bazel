@@ -11,10 +11,10 @@ http_archive(
     build_file_content = """
 exports_files(["bin/nvim"], visibility =["//visibility:public"])
 """,
-    sha256 = "012bf3fcac5ade43914df3f174668bf64d05e049a4f032a388c027b1ebd78628",
+    sha256 = "38a7c6317f94503841096c00e8fde05ef04b9472fc9d7d62b6e033cecd6f7991",
     strip_prefix = "nvim-linux-x86_64",
     urls = [
-        "https://github.com/neovim/neovim/releases/download/stable/nvim-linux-x86_64.tar.gz",
+        "https://github.com/neovim/neovim/releases/download/v0.11.7/nvim-linux-x86_64.tar.gz",
     ],
 )
 
